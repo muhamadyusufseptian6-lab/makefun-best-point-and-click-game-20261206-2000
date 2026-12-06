@@ -1,0 +1,277 @@
+/* MARROWLIGHT v3 — the frame around the painting.
+   Warm parchment on dark wood: the HUD is quiet so the scene can be loud.
+   Everything is local: no web fonts, no images, no network. */
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #171008;
+  color: #f2e3c2;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  width: 1280px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #241a12;
+}
+
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 16px;
+  background: #241a12;
+  border-bottom: 2px solid #8a6420;
+}
+
+.brand { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+
+#game-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #ffd76a;
+  white-space: nowrap;
+}
+
+#objective {
+  font-size: 14px;
+  font-style: italic;
+  color: #d8c49a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-right { display: flex; gap: 16px; align-items: baseline; white-space: nowrap; }
+
+#room { font-size: 14px; color: #d8c49a; }
+
+#moves {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #bfe3d8;
+}
+
+#moves.urgent { color: #ff9a5c; }
+
+#canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 720;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+}
+
+#cursor-chip {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  background: rgba(20, 14, 8, 0.88);
+  color: #ffd76a;
+  border: 1px solid #c9973f;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#narration {
+  position: absolute;
+  left: 50%;
+  bottom: 118px;
+  transform: translateX(-50%);
+  z-index: 5;
+  max-width: 900px;
+  margin: 0;
+  padding: 8px 16px;
+  background: rgba(20, 14, 8, 0.88);
+  border: 1px solid #8a6420;
+  border-radius: 6px;
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+  pointer-events: none;
+}
+
+#dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 7;
+  width: 860px;
+  max-width: 92%;
+  padding: 12px 18px 10px;
+  background: rgba(24, 17, 10, 0.94);
+  border: 2px solid #c9973f;
+  border-radius: 8px;
+}
+
+#dialogue-speaker {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffd76a;
+}
+
+#dialogue-text { margin: 0; font-size: 18px; line-height: 1.45; }
+
+.dialogue-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: #b8a88a;
+  text-align: right;
+}
+
+#title-screen, #ending-screen, #help {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  background: rgba(16, 10, 5, 0.82);
+}
+
+#title-name {
+  margin: 0 0 8px;
+  font-size: 64px;
+  letter-spacing: 14px;
+  color: #ffd76a;
+  text-shadow: 0 0 24px rgba(255, 170, 60, 0.5);
+}
+
+#title-tagline { margin: 0 0 18px; font-size: 16px; font-style: italic; color: #d8c49a; }
+
+.title-story { max-width: 640px; margin: 0 0 24px; font-size: 18px; line-height: 1.55; }
+
+#ending-title {
+  margin: 0 0 12px;
+  font-size: 44px;
+  letter-spacing: 6px;
+  color: #ffd76a;
+}
+
+#ending-body { max-width: 680px; margin: 0 0 18px; font-size: 19px; line-height: 1.6; }
+
+#ending-stats { margin: 0 0 24px; font-size: 14px; color: #b8a88a; }
+
+#help { text-align: left; align-items: flex-start; padding: 48px 90px; }
+
+#help h2 { margin: 0 0 12px; font-size: 26px; color: #ffd76a; }
+
+#help ul { margin: 0 0 20px; padding-left: 20px; font-size: 16px; line-height: 1.7; }
+
+#help li b { color: #ffd76a; }
+
+button {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #241a12;
+  background: #c9973f;
+  border: 2px solid #ffd76a;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+button:hover { background: #ffd76a; }
+
+.title-keys { margin: 18px 0 0; font-size: 13px; color: #b8a88a; }
+
+#inventory-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 12px;
+  background: #1d150c;
+  border-top: 2px solid #8a6420;
+}
+
+.inventory-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #d8c49a;
+  white-space: nowrap;
+}
+
+#inventory { display: flex; gap: 8px; flex: 1; min-width: 0; }
+
+.slot {
+  position: relative;
+  width: 76px;
+  height: 64px;
+  padding: 2px 2px 16px;
+  background: #2c2114;
+  border: 2px solid #6e4a2f;
+  border-radius: 8px;
+  color: #f2e3c2;
+}
+
+.slot:hover { border-color: #c9973f; }
+
+.slot.selected { border-color: #ffd76a; background: #4a3416; box-shadow: 0 0 10px rgba(255, 214, 106, 0.5); }
+
+.slot.empty { background: #211709; border-style: dashed; }
+
+.slot canvas { display: block; width: 40px; height: 40px; margin: 0 auto; }
+
+.slot-label {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot-key {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 10px;
+  color: #b8a88a;
+}
+
+#restart {
+  font-size: 14px;
+  padding: 8px 14px;
+  background: #2c2114;
+  color: #d8c49a;
+  border-color: #6e4a2f;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
