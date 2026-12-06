@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARROWLIGHT — a point and click game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Marrowlight, a point and click game">
+    <header id="topbar">
+      <div class="brand"><span id="game-name">MARROWLIGHT</span><span id="objective"></span></div>
+      <div class="hud-right"><span id="room">Keeper’s Cottage</span><span id="moves">GULLWING IN 30 MOVES</span></div>
+    </header>
+
+    <div id="canvas-wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="cursor-chip" hidden></div>
+      <p id="narration" hidden></p>
+
+      <section id="dialogue" hidden aria-live="polite">
+        <p id="dialogue-speaker"></p>
+        <p id="dialogue-text"></p>
+        <p class="dialogue-hint">click or press Space to continue</p>
+      </section>
+
+      <section id="title-screen" aria-label="Title screen">
+        <h1 id="title-name">MARROWLIGHT</h1>
+        <p id="title-tagline"></p>
+        <p class="title-story">The great lamp is dark, the lens is cracked, and the Gullwing — the last
+          ship of the season, carrying Mara home — rounds the point at dusk. Thirty moves of light left.</p>
+        <button id="begin" type="button">Begin — light the lamp</button>
+        <p class="title-keys">Click to walk and use · 1–9, 0, Q, W, E select an item · H help · M sound</p>
+      </section>
+
+      <section id="ending-screen" hidden aria-live="polite">
+        <h2 id="ending-title"></h2>
+        <p id="ending-body"></p>
+        <p id="ending-stats"></p>
+        <button id="ending-restart" type="button">Play again</button>
+      </section>
+
+      <section id="help" hidden aria-label="How to play">
+        <h2>How to play</h2>
+        <ul>
+          <li><b>Click the floor</b> — Wren walks there.</li>
+          <li><b>Click a glowing hotspot</b> — she walks over and looks, talks, takes or uses it.</li>
+          <li><b>Click an item in the strip</b> (or press 1–9, 0, Q, W, E) to pick it up, then click a hotspot to use it on.</li>
+          <li><b>The cursor chip</b> always says what a click will do: Walk, Look, Talk, Take, Use, Go.</li>
+          <li><b>Talking and looking are free.</b> Walking between rooms, taking, and solving a puzzle each cost one move.</li>
+          <li><b>The Gullwing rounds the point in 30 moves.</b> Light the lamp before then — with the lens mended and the clockwork wound, or the light will scatter.</li>
+          <li><b>Tab</b> cycles the hotspots; <b>Enter</b> uses the one Tab picked.</li>
+          <li><b>Space / Enter</b> continue dialogue · <b>Esc</b> close or deselect · <b>H</b> this help · <b>M</b> sound</li>
+        </ul>
+        <button id="help-close" type="button">Close</button>
+      </section>
+    </div>
+
+    <footer id="inventory-bar">
+      <span class="inventory-label">KEEPSAKES</span>
+      <div id="inventory" role="list" aria-label="Inventory"></div>
+      <button id="restart" type="button" title="Restart the game">Restart</button>
+    </footer>
+  </main>
+  <p id="status" class="sr-only" aria-live="polite"></p>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
